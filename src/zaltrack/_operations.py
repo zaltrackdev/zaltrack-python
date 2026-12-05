@@ -71,7 +71,7 @@ class _SyncOperations:
         days: int | None = None,
         request_options: RequestOptions | None = None,
     ) -> JsonResponse:
-        """Price history of any article reference. Every price ZalTrack read for an article reference on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000 points is thinned evenly, keeping its f…
+        """Price history of any article reference. Every price ZalTrack read for an article reference on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another currency than the marketplace's i…
 
         ``GET /history``
 
@@ -178,12 +178,12 @@ class _SyncOperations:
         wait: bool | None = None,
         request_options: RequestOptions | None = None,
     ) -> JsonResponse:
-        """Track a product. Adds an article reference or a Zalando link to your watchlist. The first check runs in the background within seconds (checking is true until then): poll GET /products/{id}, or send wait: true to get the answer once it's done (up to 45 seco…
+        """Track a product. Adds an article reference or a Zalando link to your watchlist. A reference alone works only for an article ZalTrack already knows (a search result, or one added by its link before): otherwise send its link. The first check runs in the back…
 
         ``POST /products``
 
         Args:
-            product: article reference (NI112N022-A11) or Zalando product link
+            product: article reference (NI112N022-A11) or Zalando product link. A reference alone works only for an article ZalTrack already knows (a search result, or one added by its link before): otherwise send its li…
             marketplace: Zalando store, e.g. de for zalando.de. A product link sets it on its own.
             target_price: Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it.
             interval_minutes: Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business.
@@ -223,7 +223,7 @@ class _SyncOperations:
             target_price: Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it.
             interval_minutes: Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business.
             alert_on_drop: Email when the price drops or the product is back in stock (on the free plan, for the first 5 products with an alert)
-            paused: Stop checking (and charging) for now; false resumes
+            paused: Stop checking (and charging) for now; false resumes, unless our team paused it (paused_by_team)
         """
         return cast(
             JsonResponse,
@@ -321,7 +321,7 @@ class _AsyncOperations:
         days: int | None = None,
         request_options: RequestOptions | None = None,
     ) -> JsonResponse:
-        """Price history of any article reference. Every price ZalTrack read for an article reference on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000 points is thinned evenly, keeping its f…
+        """Price history of any article reference. Every price ZalTrack read for an article reference on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another currency than the marketplace's i…
 
         ``GET /history``
 
@@ -428,12 +428,12 @@ class _AsyncOperations:
         wait: bool | None = None,
         request_options: RequestOptions | None = None,
     ) -> JsonResponse:
-        """Track a product. Adds an article reference or a Zalando link to your watchlist. The first check runs in the background within seconds (checking is true until then): poll GET /products/{id}, or send wait: true to get the answer once it's done (up to 45 seco…
+        """Track a product. Adds an article reference or a Zalando link to your watchlist. A reference alone works only for an article ZalTrack already knows (a search result, or one added by its link before): otherwise send its link. The first check runs in the back…
 
         ``POST /products``
 
         Args:
-            product: article reference (NI112N022-A11) or Zalando product link
+            product: article reference (NI112N022-A11) or Zalando product link. A reference alone works only for an article ZalTrack already knows (a search result, or one added by its link before): otherwise send its li…
             marketplace: Zalando store, e.g. de for zalando.de. A product link sets it on its own.
             target_price: Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it.
             interval_minutes: Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business.
@@ -473,7 +473,7 @@ class _AsyncOperations:
             target_price: Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it.
             interval_minutes: Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business.
             alert_on_drop: Email when the price drops or the product is back in stock (on the free plan, for the first 5 products with an alert)
-            paused: Stop checking (and charging) for now; false resumes
+            paused: Stop checking (and charging) for now; false resumes, unless our team paused it (paused_by_team)
         """
         return cast(
             JsonResponse,

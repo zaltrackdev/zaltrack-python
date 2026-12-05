@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "zaltrack"
-version = "0.1.0"
+version = "0.3.0"
 description = "Official Python SDK for the ZalTrack Zalando price tracking API."
 readme = "README.md"
 requires-python = ">=3.11"
